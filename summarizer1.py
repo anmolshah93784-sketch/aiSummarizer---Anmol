@@ -7,7 +7,7 @@ client = OpenAI(
 )
 
 def summarize_notes(My_notes):
-    response = client.chat_completions.create(
+    response = client.chat.completions.create(
         model="openai/gpt-oss-20b",
         messages=[
             {"role": "system", "content": "You are a helpfull assistant that summarizes the given notes clearly and concisely.Also,at last,provide exam related questions & answers or solve numericals if asked."},
