@@ -1,15 +1,19 @@
-from huggingface_hub import InferenceClient
+from openai import OpenAI
 import streamlit as st
 
-HF_TOKEN = st.secrets["HF_TOKEN"]
-client = InferenceClient(api_key=HF_TOKEN)
+client = OpenAI(
+    base_url="https://api.groq.com/openai/v1",
+    api_key=st.secrets["gsk_api"]
+)
 
 def summarize_notes(My_notes):
-    response = client.chat_completion(
-        model="meta-llama/Llama-3.1-8B-Instruct",
+    response = client.chat_completions.create(
+        model="openai/gpt-oss-20b",
         messages=[
-            {"role": "user", "content": f"You are a professor and you have to summarize the given notes in bullet points step by step and also give some notes related exam ready questions & answers or solve numericals if asked:\n\n{My_notes}"}
+            {"role": "system", "content": "You are a helpfull assistant that summarizes the given notes clearly and concisely.Also,at last,provide exam related questions & answers or solve numericals if asked."},
+            {"role":"user","content":f"Summarize these notes:\n\n{My_notes}"}
         ],
+        temperature=0.5,
         max_tokens=500
     )
-    return response['choices'][0]['message']['content']
+    return response.choices[0].message.content
